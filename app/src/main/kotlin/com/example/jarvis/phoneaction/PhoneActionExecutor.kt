@@ -123,7 +123,7 @@ object PhoneActionExecutor {
 
     /** Adjust system volume */
     suspend fun setVolume(streamType: Int, value: Int) {
-        val audioManager = /* context.getSystemService(Context.AUDIO_SERVICE) as AudioManager */
+        val audioManager: Any? = null
         // audioManager.setStreamVolume(streamType, value, 0)
     }
 
@@ -135,8 +135,7 @@ object PhoneActionExecutor {
 
     /** Toggle flashlight */
     suspend fun toggleFlashlight(turnOn: Boolean) {
-        val cameraManager = /* context.getSystemService(Context.CAMERA_SERVICE) as CameraManager */
-        val cameraId = cameraManager.cameraIdList[0]
+        // TODO: Wire CameraManager with Context when flashlight execution is enabled
         if (turnOn) {
             // cameraManager.setTorchMode(cameraId, true)
         } else {
