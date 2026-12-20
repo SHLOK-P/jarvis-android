@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.jarvis">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Permissions for Voice Assistant Core Functionality -->
 
@@ -48,7 +47,7 @@
         android:name="com.google.android.gms.version"
         android:value="@integer/google_play_services_version"/>
 
-    <uses-feature android:glEsVersion="0x00003000" android:required="false"/>
+    <uses-feature android:glEsVersion="0x00030000" android:required="false"/>
 
     <application
         android:allowBackup="true"
