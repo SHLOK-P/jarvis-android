@@ -1,26 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Base application theme. -->
     <style name="Theme.JARVIS" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your theme here. -->
-        <!-- Status bar color - transparent for full dark experience -->
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <!-- Navigation bar color -->
         <item name="android:navigationBarColor">@color/dark_obsidian</item>
-        <!-- Window background -->
         <item name="android:windowBackground">@color/dark_obsidian</item>
-        <!-- Transparent navigation bar for immersive mode on supported devices -->
-        <!-- <item name="android:windowIsFloating">true</item> -->
     </style>
 
-    <!-- Splash screen theme (requires androidx.core:core-splashscreen dependency) -->
+    <!-- Splash screen theme -->
     <style name="Theme.JARVIS.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/dark_obsidian</item>
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_round</item>
-        <item name="windowSplashScreenTransitionAnimation">true</item>
+        <item name="postSplashScreenTheme">@style/Theme.JARVIS</item>
     </style>
 
-    <style name="Theme.JARVIS.Splash.Light" parent="Theme.Material3">
+    <style name="Theme.JARVIS.Splash.Light" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/onPrimary</item>
     </style>
@@ -39,7 +33,6 @@
         <item name="itemTextColor">@color/theme_tint</item>
     </style>
 
-    
     <!-- App Bar -->
     <style name="Theme.JARVIS.AppBar" parent="Widget.Material3.AppBarLayout">
         <item name="background">@color/dark_obsidian</item>
@@ -47,7 +40,7 @@
     </style>
 
     <!-- CardView -->
-    <style name="Theme.JARVIS.Card" parent="Widget.Material3.CardView">
+    <style name="Theme.JARVIS.Card" parent="Widget.Material3.CardView.Elevated">
         <item name="cardBackgroundColor">@color/surface</item>
         <item name="contentPadding">16dp</item>
     </style>
@@ -58,30 +51,30 @@
         <item name="android:textColor">@color/onPrimary</item>
     </style>
 
-    <style name="Theme.JARVIS.Button.Outlined" parent="Widget.Material3.Button.Outline">
+    <style name="Theme.JARVIS.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
         <item name="strokeColor">@color/primary</item>
         <item name="android:textColor">@color/primary</item>
     </style>
 
     <!-- Text appearance styles -->
-    <style name="TextAppearance.JARVIS.H6" parent="TextAppearance.Material3.Header6">
+    <style name="TextAppearance.JARVIS.H6" parent="TextAppearance.Material3.TitleLarge">
         <item name="android:textColor">@color/onSurface</item>
     </style>
 
-    <style name="TextAppearance.JARVIS.Body2" parent="TextAppearance.Material3.Body2">
+    <style name="TextAppearance.JARVIS.Body2" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:textColor">@color/onSurface</item>
     </style>
 
-    <style name="TextAppearance.JARVIS.Body1" parent="TextAppearance.Material3.Body1">
+    <style name="TextAppearance.JARVIS.Body1" parent="TextAppearance.Material3.BodyLarge">
         <item name="android:textColor">@color/onSurface</item>
     </style>
 
-    <style name="TextAppearance.JARVIS.Subtitle1" parent="TextAppearance.Material3.Subtitle1">
+    <style name="TextAppearance.JARVIS.Subtitle1" parent="TextAppearance.Material3.TitleMedium">
         <item name="android:textColor">@color/onSurfaceVariant</item>
     </style>
 
     <!-- Toggle button style -->
-    <style name="Theme.JARVIS.ToggleButton" parent="Widget.Material3.CompoundButton.ToggleButton">
+    <style name="Theme.JARVIS.ToggleButton" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:textColor">@color/onPrimary</item>
         <item name="android:background">@color/primary</item>
     </style>

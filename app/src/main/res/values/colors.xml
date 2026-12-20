@@ -43,4 +43,5 @@
 
     <!-- Surface variation -->
     <color name="surfaceVariant">#2A2A34</color>
+    <color name="onPrimaryVariant">#B0B0B0</color>
 </resources>
