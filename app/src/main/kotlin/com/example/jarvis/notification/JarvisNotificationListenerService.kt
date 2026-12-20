@@ -18,7 +18,7 @@ class JarvisNotificationListenerService : NotificationListenerService() {
         val key = sbn.key
         val packageName = sbn.packageName
         val title = sbn.title
-        val text = sbn.extras.getCharSequence(NotificationListenerServiceCompat EXTRA_TEXT)
+        val text = sbn.extras.getCharSequence(android.app.Notification.EXTRA_TEXT)
 
         Log.d(TAG, "New notification from: $packageName")
         Log.d(TAG, "Title: $title, Text: $text")
