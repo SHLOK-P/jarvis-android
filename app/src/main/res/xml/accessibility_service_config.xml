@@ -4,7 +4,7 @@
     android:packageNames="com.example.jarvis"
     android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
     android:accessibilityEventTypes="typeAllMask"
-    android:accessibilityFeedbackTypes="feedbackAllMask"
+    android:accessibilityFeedbackType="feedbackAllMask"
     android:notificationTimeout="100"
     android:canRetrieveWindowContent="true"
     android:isDefault="false"
