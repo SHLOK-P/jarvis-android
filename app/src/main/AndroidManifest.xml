@@ -53,7 +53,7 @@
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="JARVIS"
-        android:theme="@style/Theme.JARVIS.NoActionBar">
+        android:theme="@style/Theme.JARVIS">
 
         <!-- Main Activity - HUD Home Screen -->
         <activity
@@ -72,13 +72,13 @@
         <activity
             android:name=".auth.google.GoogleSignInActivity"
             android:exported="false"
-            android:theme="@style/Theme.JARVIS.NoActionBar"/>
+            android:theme="@style/Theme.JARVIS"/>
 
         <!-- Add Account Activity (OAuth 2.0 flow) -->
         <activity
             android:name=".auth.AddAccountActivity"
             android:exported="true"
-            android:theme="@style/Theme.JARVIS.NoActionBar"
+            android:theme="@style/Theme.JARVIS"
             android:parentActivityName=".ui.settings.SettingsHost">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
@@ -91,19 +91,19 @@
         <activity
             android:name=".settings.ApiVaultActivity"
             android:exported="false"
-            android:theme="@style/Theme.JARVIS.NoActionBar"/>
+            android:theme="@style/Theme.JARVIS"/>
 
         <!-- Voice & Sound Settings -->
         <activity
             android:name=".settings.VoiceSoundSettingsActivity"
             android:exported="false"
-            android:theme="@style/Theme.JARVIS.NoActionBar"/>
+            android:theme="@style/Theme.JARVIS"/>
 
         <!-- Persona Customization Activity -->
         <activity
             android:name=".settings.PersonaCustomizationActivity"
             android:exported="false"
-            android:theme="@style/Theme.JARVIS.NoActionBar"/>
+            android:theme="@style/Theme.JARVIS"/>
 
         <!-- Accessibility Service Declaration -->
         <service
