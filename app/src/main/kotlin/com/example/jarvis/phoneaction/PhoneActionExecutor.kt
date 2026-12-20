@@ -129,7 +129,7 @@ object PhoneActionExecutor {
 
     /** Set screen brightness */
     suspend fun setBrightness(value: Float) {
-        // val contentResolver = /* context.contentResolver */
+        // val contentResolver = null
         // Settings.System.putFloat(contentResolver, Settings.System.SCREEN_BRIGHTNESS, value)
     }
 
