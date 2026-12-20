@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.jarvis">
+
+    <!-- Permissions for Voice Assistant Core Functionality -->
+
+    <!-- Microphone permission - required for voice input and listening -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+
+    <!-- Camera permission - optional, for visual analysis if needed -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+
+    <!-- Internet permission - required for Gemini API calls and Google services -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Network state - to check connectivity -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
+    <!-- Foreground service types - required for persistent background operation -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+
+    <!-- Accessibility service - for screen reading and UI automation -->
+    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE"/>
+
+    <!-- Notification listener - for reading notifications and quick replies -->
+    <uses-permission android:name="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"/>
+
+    <!-- System alert window - for floating bubble over other apps -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+
+    <!-- Write external storage - for saving logs/records -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <!-- Read external storage - for accessing files -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+
+    <!-- Wake lock - for keeping CPU alive during operations -->
+    <uses-permission android:name="android.permission.ALARM"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+
+    <!-- App autostart - for launching on system boot -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+
+    <!-- Google Services -->
+    <meta-data
+        android:name="com.google.android.gms.version"
+        android:value="@integer/google_play_services_version"/>
+
+    <uses-feature android:glEsVersion="0x00003000" android:required="false"/>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="JARVIS"
+        android:theme="@style/Theme.JARVIS.NoActionBar">
+
+        <!-- Main Activity - HUD Home Screen -->
+        <activity
+            android:name=".ui.main.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|keyboard|keyboardHidden|screenSize|smallestScreenSize|uiMode"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- Google Account Sign-In Activity -->
+        <activity
+            android:name=".auth.google.GoogleSignInActivity"
+            android:exported="false"
+            android:theme="@style/Theme.JARVIS.NoActionBar"/>
+
+        <!-- Add Account Activity (OAuth 2.0 flow) -->
+        <activity
+            android:name=".auth.AddAccountActivity"
+            android:exported="true"
+            android:theme="@style/Theme.JARVIS.NoActionBar"
+            android:parentActivityName=".ui.settings.SettingsHost">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="examplejarvis"/>
+            </intent-filter>
+        </activity>
+
+        <!-- API Key Configuration Activity -->
+        <activity
+            android:name=".settings.ApiVaultActivity"
+            android:exported="false"
+            android:theme="@style/Theme.JARVIS.NoActionBar"/>
+
+        <!-- Voice & Sound Settings -->
+        <activity
+            android:name=".settings.VoiceSoundSettingsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.JARVIS.NoActionBar"/>
+
+        <!-- Persona Customization Activity -->
+        <activity
+            android:name=".settings.PersonaCustomizationActivity"
+            android:exported="false"
+            android:theme="@style/Theme.JARVIS.NoActionBar"/>
+
+        <!-- Accessibility Service Declaration -->
+        <service
+            android:name=".accessibility.JarvisAccessibilityService"
+            android:exported="false"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService"/>
+            </intent-filter>
+
+            <!-- Configure accessibility service capabilities -->
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config"/>
+        </service>
+
+        <!-- Notification Listener Service -->
+        <service
+            android:name=".notification.JarvisNotificationListenerService"
+            android:exported="false"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.intent.action.NOTIFICATION_LISTENER_SERVICE"/>
+            </intent-filter>
+        </service>
+
+        <!-- Phone Action Executor Service -->
+        <service
+            android:name=".phoneaction.PhoneActionService"
+            android:exported="false"
+            android:foregroundServiceType="microphone|specialUse">
+            <intent-filter>
+                <action android:name="com.example.jarvis.PHONE_ACTION"/>
+            </intent-filter>
+        </service>
+
+        <!-- Floating Bubble Service (SYSTEM_ALERT_WINDOW) -->
+        <service
+            android:name=".service.FloatingBubbleService"
+            android:exported="false"
+            android:permission="android.permission.BIND_WINDOW_SERVICE">
+            <intent-filter>
+                <action android:name="com.example.jarvis.SHOW_FLOATING_BUBBLE"/>
+            </intent-filter>
+        </service>
+
+        <!-- Foreground Service for persistent operation -->
+        <service
+            android:name=".foreground.JarvisForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="microphone|specialUse">
+            <intent-filter>
+                <action android:name="com.example.jarvis.START_FOREGROUND_SERVICE"/>
+            </intent-filter>
+        </service>
+
+        <!-- Boot receiver for autostart -->
+        <receiver
+            android:name=".boot.BootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.ACTION_BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

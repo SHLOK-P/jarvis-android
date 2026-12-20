@@ -1,0 +1,73 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">JARVIS</string>
+
+    <!-- Accessibility Service -->
+    <string name="accessibility_service_description">JARVIS Screen Reader - assists with voice-controlled device navigation</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="personalization_api_vault">Personalization &amp; API Vault</string>
+
+    <!-- Google AI Studio -->
+    <string name="google_ai_studio_api_key">Google AI Studio API Key</string>
+    <string name="api_key_hint">Enter your Google AI Studio API key</string>
+    <string name="test_api_button">Test API &amp; Voice</string>
+    <string name="api_key_stored">API key stored securely</string>
+    <string name="api_key_error">Failed to store API key</string>
+
+    <!-- Voice & Sound -->
+    <string name="voice_sound_settings">Voice &amp; Sound</string>
+    <string name="gemini_live_api">Gemini Live API (WebSocket)</string>
+    <string name="gemini_rest_api">Gemini REST API</string>
+    <string name="text_to_speech">Text-to-Speech</string>
+    <string name="voice_pitch">Voice Pitch</string>
+    <string name="voice_speed">Voice Speed</string>
+    <string name="voice_language">Language</string>
+    <string name="english">English</string>
+    <string name="hindi">Hindi</string>
+    <string name="hinglish">Hinglish</string>
+
+    <!-- Assistant Persona -->
+    <string name="assistant_persona">Assistant Persona</string>
+    <string name="wake_name">Wake Name</string>
+    <string name="default_wake_name">Jarvis</string>
+    <string name="system_prompt">System Prompt</string>
+    <string name="user_nickname">Your Nickname</string>
+    <string name="reply_language">Reply Language</string>
+    <string name="english_reply">English</string>
+    <string name="hindi_reply">Hindi</string>
+    <string name="hinglish_reply">Hinglish</string>
+    <string name="response_verbosity">Response Verbosity</string>
+    <string name="verbose">Verbose</string>
+    <string name="concise">Concise</string>
+
+    <!-- Voice Visualization -->
+    <string name="voice_visualization">Voice Visualization</string>
+    <string name="iron_reactor_mode">Iron-Reactor Mode</string>
+    <string name="audio_waveform">Audio Waveform</string>
+
+    <!-- Google Account -->
+    <string name="google_account">Google Account</string>
+    <string name="connect_google_account">Connect Google Account</string>
+    <string name="disconnect_google_account">Disconnect Google Account</string>
+    <string name.google_account_instructions>Instructions: Add SHA-1 fingerprint and google-services.json in Google Cloud Console</string>
+
+    <!-- HUD -->
+    <string name="hud_title">JARVIS HUD</string>
+    <string name="status_idle">Idle</string>
+    <string name="status_listening">Listening</string>
+    <string name="status_thinking">Thinking</string>
+    <string name="status_speaking">Speaking</string>
+
+    <!-- Quick Actions -->
+    <string name="quick_action_chips">Quick Action Chips</string>
+    <string name="mute_pause">Mute/Pause</string>
+    <string name="stop">Stop</string>
+
+    <!-- Permissions explanation -->
+    <string name="permission_microphone">Required for voice input and listening</string>
+    <string name="permission_accessibility">Required for screen reading and UI automation</string>
+    <string name="permission_notification_listener">Required for reading notifications</string>
+    <string name="permission_system_alert">Required for floating bubble over other apps</string>
+</resources>

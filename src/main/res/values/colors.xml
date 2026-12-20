@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary colors - Deep obsidian / dark theme -->
+    <color name="dark_obsidian">#0A0A0D</color>
+    <color name="obsidian">#1A1A22</color>
+    <color name="obsidian_medium">#25252E</color>
+
+    <!-- Material 3 color scheme for dark theme -->
+    <color name="primary">#00D1FF</color>      <!-- Cyan / Ice Blue accent -->
+    <color name="primaryContainer">#00475B</color>
+    <color name="onPrimary">#000000</color>
+    <color name="onPrimaryContainer">#CFEFF9</color>
+
+    <color name="secondary">#FF6B6B</color>      <!-- Coral / Warm accent for thinking -->
+    <color name="secondaryContainer">#5A2B35</color>
+    <color name="onSecondary">#FFFFFF</color>
+    <color name="onSecondaryContainer">#FFE8E6</color>
+
+    <color name="surface">#121216</color>          <!-- Card/background surface -->
+    <color name="onSurface">#E0E0E0</color>        <!-- Text on surface -->
+    <color name="onSurfaceVariant">#B0B0B0</color>
+
+    <!-- Status color mappings -->
+    <color name="status_idle">#4ADE80</color>      <!-- Green - Idle -->
+    <color name="status_listening">#00D1FF</color> <!-- Cyan - Listening -->
+    <color name="status_thinking">#FFB000</color>  <!-- Amber - Thinking -->
+    <color name="status_speaking">#FF5252</color>   <!-- Red - Speaking -->
+
+    <!-- Divider and separator -->
+    <color name="divider">#3A3A4A</color>
+
+    <!-- Ripple effect -->
+    <color name="ripple">#40FFFFFF</color>
+
+    <!-- Elevated surface -->
+    <color name="elevated_surface">#1E1E24</color>
+
+    <!-- On error -->
+    <color name="onError">#FFFFFF</color>
+
+    <!-- Theme tint color (used for bottom nav, chips, etc.) -->
+    <color name="theme_tint">#00D1FF</color>
+
+    <!-- Surface variation -->
+    <color name="surfaceVariant">#2A2A34</color>
+</resources>

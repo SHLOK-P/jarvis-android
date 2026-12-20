@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/accessibility_service_description"
+    android:packageNames="com.example.jarvis"
+    android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+    android:accessibilityEventTypes="typeAllMask"
+    android:accessibilityFeedbackTypes="feedbackAllMask"
+    android:notificationTimeout="100"
+    android:canRetrieveWindowContent="true"
+    android:isDefault="false"
+    android:settingsActivity="com.example.jarvis.ui.settings.SettingsActivity"/>
